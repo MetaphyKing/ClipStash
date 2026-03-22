@@ -1,0 +1,242 @@
+================================================================================
+                          CLIPSTASH CHEAT SHEET
+                    Universal Clipboard History Manager
+                              Version 1.0.0
+================================================================================
+
+QUICK START
+-----------
+1. Install: pip install PySide6
+2. Run: python clipstash.py
+3. Copy anything - it's saved automatically!
+4. Double-click list items to copy back
+
+================================================================================
+BASIC OPERATIONS
+--------------------------------------------------------------------------------
+
+View History:
+  - Open ClipStash window
+  - Scroll through list (newest first)
+  - Click item to see full content in preview
+
+Copy Item:
+  - Double-click any item in list
+  - OR select item + click "Copy" button
+  - Status bar confirms: "Copied to clipboard!"
+
+Search:
+  - Type in search box at top
+  - Results filter instantly
+  - Clear search to see all
+
+Pin Item:
+  - Select item
+  - Click "Pin" button (shows "Unpin" if already pinned)
+  - Pinned items shown with 📌 prefix
+  - Pinned items survive "Clear History"
+
+Delete Item:
+  - Select item
+  - Click "Delete" button
+  - No confirmation - careful!
+
+Clear History:
+  - Click "Clear History" button
+  - Confirms before clearing
+  - Keeps all pinned items
+
+================================================================================
+KEYBOARD SHORTCUTS
+--------------------------------------------------------------------------------
+
+Window:
+  Ctrl+F              Focus search box
+  Escape              Minimize to tray
+
+List:
+  Enter               Copy selected item
+  Delete              Delete selected item
+  Up/Down             Navigate list
+
+================================================================================
+SYSTEM TRAY
+--------------------------------------------------------------------------------
+
+Double-click         Open window
+Right-click          Show menu
+  -> Show ClipStash  Open window
+  -> Quit            Exit completely
+
+NOTE: Clicking X minimizes to tray (doesn't quit)
+
+================================================================================
+DATA LOCATION
+--------------------------------------------------------------------------------
+
+Windows:   C:\Users\<you>\.clipstash\history.json
+Mac:       /Users/<you>/.clipstash/history.json
+Linux:     /home/<you>/.clipstash/history.json
+
+BACKUP:
+  # Windows (PowerShell)
+  Copy-Item "$env:USERPROFILE\.clipstash\history.json" "backup.json"
+  
+  # Mac/Linux
+  cp ~/.clipstash/history.json backup.json
+
+================================================================================
+CONFIGURATION
+--------------------------------------------------------------------------------
+
+Edit clipstash.py to change defaults:
+
+MAX_HISTORY = 500      # Maximum clips to keep (default: 500)
+POLL_INTERVAL = 500    # Clipboard check interval in ms (default: 500)
+
+Location:
+  DATA_DIR = Path.home() / ".clipstash"
+
+================================================================================
+HISTORY FILE FORMAT (JSON)
+--------------------------------------------------------------------------------
+
+[
+  {
+    "content": "The copied text",
+    "timestamp": "2026-01-15T10:30:00.123456",
+    "pinned": false,
+    "hash": "abc12345"
+  },
+  ...
+]
+
+================================================================================
+PYTHON API (for scripting)
+--------------------------------------------------------------------------------
+
+Read History:
+  import json
+  from pathlib import Path
+  
+  history = Path.home() / ".clipstash" / "history.json"
+  clips = json.load(open(history))
+  
+  for clip in clips:
+      print(clip['content'][:50])
+
+Find Pinned:
+  pinned = [c for c in clips if c.get('pinned')]
+
+Search Clips:
+  urls = [c for c in clips if 'http' in c['content']]
+
+================================================================================
+SEARCH TIPS
+--------------------------------------------------------------------------------
+
+Basic search:
+  - Type any text to filter
+  - Case insensitive
+  - Matches partial content
+
+Search examples:
+  api         -> Find all API-related clips
+  http        -> Find all URLs
+  def         -> Find Python functions
+  SELECT      -> Find SQL queries
+  "error"     -> Find error messages
+
+================================================================================
+TROUBLESHOOTING
+--------------------------------------------------------------------------------
+
+Not capturing clips?
+  - Check if ClipStash is running (look for tray icon)
+  - Try running as Administrator (Windows)
+  - Restart the application
+
+History not saving?
+  - Check disk space
+  - Verify .clipstash directory is writable
+  - Look for error messages in console
+
+Slow/Laggy?
+  - Increase POLL_INTERVAL to 1000
+  - Clear old history (keep pins)
+  - Reduce MAX_HISTORY
+
+PySide6 errors?
+  pip install --upgrade PySide6
+
+================================================================================
+STARTUP OPTIONS
+--------------------------------------------------------------------------------
+
+Windows Auto-Start:
+  1. Create shortcut to clipstash.py
+  2. Press Win+R, type: shell:startup
+  3. Move shortcut to that folder
+
+Mac Auto-Start:
+  1. Open System Preferences > Users > Login Items
+  2. Add clipstash.py (via automator or script)
+
+Linux Auto-Start (systemd):
+  1. Create ~/.config/systemd/user/clipstash.service
+  2. Enable: systemctl --user enable clipstash
+
+================================================================================
+TEAM BRAIN INTEGRATION
+--------------------------------------------------------------------------------
+
+ClipStash works alongside other Team Brain tools:
+
+With DataConvert:
+  - Copy JSON, use DataConvert to transform
+  - Copy result, find both in history
+
+With SynapseLink:
+  - Copy message content
+  - Find in history if needed later
+
+With DevSnapshot:
+  - Capture current clipboard state
+  - Include in development context
+
+================================================================================
+FILE STRUCTURE
+--------------------------------------------------------------------------------
+
+ClipStash/
+├── clipstash.py          # Main application
+├── test_clipstash.py     # Test suite
+├── README.md             # Full documentation
+├── EXAMPLES.md           # Usage examples
+├── CHEAT_SHEET.txt       # This file
+├── requirements.txt      # Python dependencies
+├── setup.py              # Package installer
+├── LICENSE               # MIT License
+└── branding/             # Visual assets
+    └── BRANDING_PROMPTS.md
+
+================================================================================
+RESOURCES
+--------------------------------------------------------------------------------
+
+GitHub:     https://github.com/DonkRonk17/ClipStash
+Issues:     https://github.com/DonkRonk17/ClipStash/issues
+Metaphy:    https://metaphysicsandcomputing.com
+
+================================================================================
+CREDITS
+--------------------------------------------------------------------------------
+
+Created by: Logan Smith / Team Brain
+Company:    Metaphy LLC
+License:    MIT
+Version:    1.0.0
+
+================================================================================
+                         Never lose a copied item again!
+================================================================================
